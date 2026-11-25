@@ -529,4 +529,12 @@
 
   .Counter::before, [class*="prc-CounterLabel-CounterLabel-"]::before { content: "["; }
   .Counter::after, [class*="prc-CounterLabel-CounterLabel-"]::after { content: "]"; }
+
+  /* Hide the homepage Copilot preview. */
+  .copilotPreview__container { display: none !important; }
+
+  /* The dashboard loading spinner keeps its box after load, and the feed's
+     top padding sits above the first module. Remove both on the dashboard. */
+  .feed-main__universe--spinner { display: none !important; }
+  .feed-content:has(.dashboard) { padding-top: 0 !important; }
 }
