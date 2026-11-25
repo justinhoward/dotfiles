@@ -19,11 +19,14 @@ case "$slot" in
     *) echo 'Workspace slot must be 1..8' >&2; exit 2 ;;
 esac
 
-monitor=$(aerospace list-monitors --focused --format '%{monitor-id}')
+# AeroSpace runs exec-and-forget with a minimal PATH, so use the absolute path.
+aerospace=/opt/homebrew/bin/aerospace
+
+monitor=$("$aerospace" list-monitors --focused --format '%{monitor-id}')
 case "$monitor" in
     [1-3]) ;;
     *) echo "Unexpected focused monitor: $monitor" >&2; exit 1 ;;
 esac
 
 # Sending does not follow focus, just like the current Alt+Shift+number keys.
-exec aerospace "$command" "$monitor-$slot"
+exec "$aerospace" "$command" "$monitor-$slot"
