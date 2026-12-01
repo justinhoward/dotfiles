@@ -285,6 +285,12 @@ pre, code { font-variant-ligatures: none !important; }
   color: var(--terminal-fg) !important;
 }
 
+/* Slack paints the virtual list's scrollbar hider in a darker shade behind
+   sticky day dividers, which reads as dark bands around each date pill. */
+.p-message_pane .c-scrollbar__hider, .c-message_list .c-scrollbar__hider {
+  background-color: var(--terminal-bg) !important;
+}
+
 .p-top_nav, .p-client_workspace, .p-ia4_client_header,
 .p-view_header, .p-channel_header, .p-message_pane__top_bar {
   background-color: var(--terminal-bg) !important;
