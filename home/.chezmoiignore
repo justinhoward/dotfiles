@@ -14,3 +14,11 @@
 .config/slack-terminal
 .config/scripts
 {{ end -}}
+
+# AeroSpace is disabled: yabai/skhd own the window-management keys (alt-h/j/k/l,
+# alt-1..8, ...), so AeroSpace's config and SwiftBar plugin are not deployed.
+# Source files are kept; remove these lines to re-enable it.
+{{ if eq .chezmoi.os "darwin" -}}
+.config/aerospace
+.config/swiftbar/plugins/aerospace.2s.sh
+{{ end -}}

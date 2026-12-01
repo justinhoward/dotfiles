@@ -192,6 +192,13 @@ test('reload targets AeroSpace alone and reports an unavailable server', t => {
   assert.ok(unavailable.calls.every(call => call.startsWith('aerospace ')));
 });
 
+test('AeroSpace is disabled on macOS: its config and SwiftBar plugin are ignored, yabai is not', () => {
+  const ignore = fs.readFileSync(path.join(source, '.chezmoiignore'), 'utf8');
+  assert.match(ignore, /\{\{ if eq \.chezmoi\.os "darwin" -\}\}\n\.config\/aerospace\n\.config\/swiftbar\/plugins\/aerospace\.2s\.sh\n\{\{ end -\}\}/);
+  assert.equal(fs.existsSync(path.join(source, 'dot_config/swiftbar/plugins/executable_yabai.1d.sh')), true);
+  assert.equal(fs.existsSync(path.join(source, 'dot_config/yabai/executable_yabairc')), true);
+});
+
 test('chezmoi removes only the obsolete shortcut shim and keeps the independent plugin', () => {
   const config = fs.readFileSync(path.join(source, 'dot_config/aerospace/aerospace.toml.tmpl'), 'utf8');
   assert.match(config, /persistent-workspaces = \['1-1', '2-1', '3-1'\]/);
